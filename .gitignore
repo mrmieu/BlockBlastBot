@@ -1,0 +1,25 @@
+# Gradle & build outputs
+.gradle/
+.kotlin/
+build/
+*/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local machine config
+local.properties
+.DS_Store
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Captures & logs
+captures/
+*.log

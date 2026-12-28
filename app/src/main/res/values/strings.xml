@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">BlockBot</string>
+    <string name="accessibility_service_label">BlockBot Tự Chơi</string>
+    <string name="accessibility_service_description">Tự động chụp màn hình, nhận diện bàn cờ 8x8 và kéo thả khối trong Block Blast (com.block.juggle). Chạy hoàn toàn offline, không có quyền Internet.</string>
+</resources>
