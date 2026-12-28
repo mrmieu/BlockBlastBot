@@ -36,16 +36,22 @@ jobs:
       - name: Run unit tests (BlockSolver & BoardReader & GestureController)
         run: ./gradlew :solver:test :app:testDebugUnitTest --stacktrace
 
-      - name: Verify offline-only manifest (no INTERNET permission)
-        run: |
-          if grep -q "android.permission.INTERNET" app/src/main/AndroidManifest.xml; then
-            echo "ERROR: INTERNET permission is forbidden!"
-            exit 1
-          fi
-          echo "OK: Manifest has NO INTERNET permission."
-
       - name: Build Debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Verify offline-only APK (no INTERNET permission)
+        run: |
+          if grep -Eq '<uses-permission[^>]*android\.permission\.INTERNET' app/src/main/AndroidManifest.xml; then
+            echo "ERROR: INTERNET permission declared in AndroidManifest.xml!"
+            exit 1
+          fi
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          if "$AAPT" dump permissions app/build/outputs/apk/debug/app-debug.apk | grep -q "android.permission.INTERNET"; then
+            echo "ERROR: INTERNET permission found in compiled APK!"
+            exit 1
+          fi
+          echo "OK: Compiled APK has NO INTERNET permission."
+          "$AAPT" dump permissions app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
